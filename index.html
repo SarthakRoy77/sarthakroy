@@ -15,9 +15,9 @@
   <meta name="twitter:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna, JS Backend Developer, and Robotics Enthusiast." />
   <meta name="twitter:image" content="Gemini_Generated_Image.png" />
 
-  <!-- Website Favicons -->
-  <link rel="icon" type="image/svg+xml" href="unsplash.svg" />
-  <link rel="apple-touch-icon" href="unsplash.svg" />
+  <!-- Website Favicons set to Gemini_Generated_Image.png -->
+  <link rel="icon" type="image/png" href="Gemini_Generated_Image.png" />
+  <link rel="apple-touch-icon" href="Gemini_Generated_Image.png" />
 
   <title>Sarthak Roy | DPS Patna Student</title>
 
@@ -38,7 +38,7 @@
       "@type": "Person",
       "name": "Sarthak Roy",
       "image": "Gemini_Generated_Image.png",
-      "email": "mailto:p-2066-19@dpspatna.com",
+      "email": "mailto:itssarthakrealme@gmail.com",
       "sameAs": [
         "https://github.com/SarthakRoy77"
       ],
@@ -57,6 +57,7 @@
         "JavaScript",
         "Node.js",
         "Express.js",
+        "Prisma ORM",
         "React",
         "Machine Learning",
         "Robotics"
@@ -217,7 +218,7 @@
       color: var(--accent-ink) !important;
     }
 
-    /* ---------- SIDEBAR (profile card) ---------- */
+    /* ---------- SIDEBAR (profile card, intentionally neutral without gold tint) ---------- */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -287,10 +288,6 @@
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 2px;
-    }
-
-    .pGrid-item:last-child strong {
-      color: var(--amber);
     }
 
     /* ---------- TYPE ---------- */
@@ -404,11 +401,32 @@
       margin-bottom: 3px;
     }
 
-    #education .grid-item:nth-child(6) {
-      border-left-color: var(--amber);
+    /* Gold / amber milestone & highlight styling (adapts to dark and light modes) */
+    .gold-highlight {
+      border-color: rgba(255, 184, 77, 0.42);
+      background: rgba(255, 184, 77, 0.085);
     }
 
-    #education .grid-item:nth-child(6) strong {
+    .gold-highlight:hover {
+      border-color: var(--amber);
+      background: rgba(255, 184, 77, 0.14);
+    }
+
+    body.light .gold-highlight {
+      border-color: rgba(194, 106, 0, 0.34);
+      background: rgba(194, 106, 0, 0.075);
+    }
+
+    body.light .gold-highlight:hover {
+      border-color: var(--amber);
+      background: rgba(194, 106, 0, 0.13);
+    }
+
+    #education .grid-item.gold-highlight {
+      border-left: 3px solid var(--amber);
+    }
+
+    .gold-highlight strong {
       color: var(--amber);
     }
 
@@ -557,6 +575,7 @@
     }
 
     .repo-tag {
+      display: inline-block;
       font-size: 0.75rem;
       font-weight: 600;
       padding: 3px 8px;
@@ -564,6 +583,19 @@
       background: var(--tile-hover);
       color: var(--text);
       border: 1px solid var(--line);
+      cursor: default;
+      transition:
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .repo-tag:hover {
+      transform: scale(1.12);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     .repo-link {
@@ -663,6 +695,80 @@
       font-size: 1rem;
       padding: 18px 20px;
       overflow-wrap: anywhere;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--heading);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Tools & Workflow section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tool-group {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
+    }
+
+    .tool-group:hover {
+      background: var(--tile-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-group-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .tool-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tool-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tile-hover);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: default;
+      transition:
+        transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .tool-badge:hover {
+      transform: translateY(-1px) scale(1.05);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     /* ---------- FOOTER ---------- */
@@ -960,6 +1066,7 @@
       {
         name: "Prisma 8 Pantry Backend API",
         isBest: true,
+        isGoldHighlight: true,
         rating: "Intermediate · 8.3/10",
         language: "JavaScript",
         description: "My First API built using Prisma ORM 8 release candidate with Node.js, Express, and JWT authentication.",
@@ -970,6 +1077,7 @@
       {
         name: "Machine Learning & Neural Nets",
         isBest: false,
+        isGoldHighlight: true,
         rating: null,
         language: "Jupyter Notebook",
         description: "Interactive Python notebooks exploring neural networks with TensorFlow and machine learning models with scikit-learn.",
@@ -980,6 +1088,7 @@
       {
         name: "Personal Portfolio Website",
         isBest: false,
+        isGoldHighlight: false,
         rating: null,
         language: "HTML",
         description: "Personal portfolio website showcasing my projects, learning journey, and interests.",
@@ -990,6 +1099,7 @@
       {
         name: "JavaScript Backend Foundations",
         isBest: false,
+        isGoldHighlight: false,
         rating: null,
         language: "JavaScript",
         description: "Backend learning repository covering Node.js, Express.js, MySQL, SQLite, JSON APIs, and database integration.",
@@ -1025,9 +1135,9 @@
         return () => window.removeEventListener("keydown", handleKeyDown);
       }, [expandedRepo]);
 
-      // Active navigation highlighting via IntersectionObserver
+      // Active navigation highlighting via IntersectionObserver matching the 7 navbar links
       React.useEffect(() => {
-        const sections = ["home", "about", "work", "projects", "repos", "contact"];
+        const sections = ["home", "about", "work", "projects", "tools", "repos", "contact"];
         const toggles = document.querySelectorAll(".navbar .toggle");
 
         if (!("IntersectionObserver" in window)) return;
@@ -1070,6 +1180,7 @@
             <a className="toggle" href="#about">About</a>
             <a className="toggle" href="#work">Work</a>
             <a className="toggle" href="#projects">Projects</a>
+            <a className="toggle" href="#tools">Tools</a>
             <a className="toggle" href="#repos">Repos</a>
             <a className="toggle" href="#contact">Contact</a>
           </nav>
@@ -1081,6 +1192,7 @@
               <div className="subtitle">
                 <span>Student</span>
                 <span>JS Backend Developer</span>
+                <span>Intermediate Backend Developer</span>
                 <span>Robotics Enthusiast</span>
               </div>
             </header>
@@ -1088,10 +1200,10 @@
             <section id="about">
               <h2>About Me</h2>
               <p>
-                I am a student at Delhi Public School Patna who is deeply interested in technology and computers. I enjoy learning how software works, how machines think, and how code can be used to solve real problems. I started with Python and slowly expanded my interests into robotics and Javascript development.
+                I am a student at Delhi Public School Patna who is deeply interested in technology and computers. I enjoy learning how software works, how machines think, and how code can be used to solve real problems. I started with Python and slowly expanded my interests into robotics and JavaScript development.
               </p>
               <p>
-                I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking an important question 'why'. My long-term goal is to become a skilled software and robotics engineer.
+                I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking an important question &lsquo;why&rsquo;. My long-term goal is to become a skilled software and robotics engineer.
               </p>
             </section>
 
@@ -1113,13 +1225,13 @@
                 <div className="grid-item">
                   <strong>Focus Areas:</strong> Mathematics, Mental Abilities, Science
                 </div>
-                <div className="grid-item">
+                <div className="grid-item gold-highlight">
                   <strong>Academics:</strong><br /> Class 5: 98.33%<br />Class 6: 98.6%
                 </div>
-                <div className="grid-item">
+                <div className="grid-item gold-highlight">
                   <strong>Achievements:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy
                 </div>
-                <div className="grid-item">
+                <div className="grid-item gold-highlight">
                   <strong>Competitive Success Index (according to ALLEN): </strong>8/10
                 </div>
               </div>
@@ -1137,10 +1249,10 @@
             <section id="family">
               <h2>Family Background</h2>
               <p>
-                I was born and brought up in <strong>Patna, Bihar</strong>, where I am spending my childhood and educating myself to become more knowledge filled. While I grew up in Patna, my family's ancestral roots belong to <strong>Arah, Bhojpur district, Bihar</strong>, which forms an important part of our heritage and values.
+                I was born and brought up in <strong>Patna, Bihar</strong>, where I am spending my childhood and educating myself to become more knowledge filled. While I grew up in Patna, my family&rsquo;s ancestral roots belong to <strong>Arah, Bhojpur district, Bihar</strong>, which forms an important part of our heritage and values.
               </p>
               <p>
-                My father, <strong>Dr. Sanjay Kumar Roy, MBBS, DNB</strong>, is a doctor at <strong>Paras HMRI Hospital</strong> and has always emphasized discipline, dedication, and service to society. My mother, <strong>Kumari Anuradha</strong>, was a botany teacher by profession and now works as a lecturer at <strong>D.I.E.T, Nalanda, Nur Sarai(Noor Sarai)</strong>, contributing significantly to academic development and mentoring other educators. My elder sister, <strong>Ankita Roy</strong>, is academically driven and is determined to pursue a career in medicine and become a doctor.
+                My father, <strong>Dr. Sanjay Kumar Roy, MBBS, DNB</strong>, is a doctor and has always emphasized discipline, dedication, and service to society. My mother, <strong>Kumari Anuradha</strong>, was a botany teacher by profession and now works as a lecturer, contributing significantly to academic development and mentoring other educators. My elder sister, <strong>Ankita Roy</strong>, is academically driven and is studying to become a doctor.
               </p>
               <p>
                 Growing up in such an education-oriented and supportive family environment has shaped my curiosity, work ethic, and interest in learning. The values of hard work, consistency, and continuous improvement that I learned at home strongly influence my approach to technology, studies, and personal growth.
@@ -1152,12 +1264,49 @@
               <div className="grid">
                 <div className="grid-item">📂 Python Practice Projects</div>
                 <div className="grid-item">🧪 Logic &amp; Algorithm Experiments [Basics]</div>
-                <div className="grid-item">🏺JavaScript Basics</div>
+                <div className="grid-item">🏺 JavaScript Basics</div>
                 <div className="grid-item">🛜 JavaScript Backend</div>
                 <div className="grid-item">🌐 React Basics</div>
-                <div className="grid-item">🤖 Machine Learning Projects</div>
+                <div className="grid-item gold-highlight">🤖 Machine Learning Projects</div>
                 <div className="grid-item">🧩 Robotics Experiments</div>
-                <div className="grid-item">🔗 Intermediate API Development</div>
+                <div className="grid-item gold-highlight">🔗 Intermediate API Development</div>
+              </div>
+            </section>
+
+            <section id="tools">
+              <h2>Tools &amp; Workflow</h2>
+              <div className="tools-grid">
+                <div className="tool-group">
+                  <h3 className="tool-group-title">Backend &amp; Databases</h3>
+                  <div className="tool-badges">
+                    <span className="tool-badge">Node.js</span>
+                    <span className="tool-badge">Express</span>
+                    <span className="tool-badge">Prisma ORM</span>
+                    <span className="tool-badge">Postgres</span>
+                    <span className="tool-badge">MySQL</span>
+                    <span className="tool-badge">SQLite</span>
+                    <span className="tool-badge">REST APIs</span>
+                    <span className="tool-badge">JWT Auth</span>
+                  </div>
+                </div>
+
+                <div className="tool-group">
+                  <h3 className="tool-group-title">ML &amp; Notebooks</h3>
+                  <div className="tool-badges">
+                    <span className="tool-badge">Python</span>
+                    <span className="tool-badge">TensorFlow</span>
+                    <span className="tool-badge">scikit-learn</span>
+                    <span className="tool-badge">Jupyter / Google Colab</span>
+                  </div>
+                </div>
+
+                <div className="tool-group">
+                  <h3 className="tool-group-title">Dev &amp; Browser Tools</h3>
+                  <div className="tool-badges">
+                    <span className="tool-badge">Git &amp; GitHub</span>
+                    <span className="tool-badge">Zen Browser</span>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -1166,7 +1315,10 @@
               <h2>Best GitHub Repos</h2>
               <div className="grid">
                 {BEST_REPOS.map((repo) => (
-                  <article className="grid-item repo-card" key={repo.name}>
+                  <article
+                    className={`grid-item repo-card${repo.isGoldHighlight ? " gold-highlight" : ""}`}
+                    key={repo.name}
+                  >
                     <div>
                       <div className="repo-header">
                         <div className="repo-title-group">
@@ -1221,8 +1373,23 @@
             <section id="contact">
               <h2>Contact &amp; Socials</h2>
               <div className="grid">
-                <div className="grid-item"><strong>Email:</strong> itssarthakrealme@gmail.com</div>
-                <div className="grid-item"><strong>GitHub:</strong> github.com/SarthakRoy77</div>
+                <div className="grid-item">
+                  <strong>Email:</strong>
+                  <a className="contact-link" href="mailto:itssarthakrealme@gmail.com">
+                    itssarthakrealme@gmail.com
+                  </a>
+                </div>
+                <div className="grid-item">
+                  <strong>GitHub:</strong>
+                  <a
+                    className="contact-link"
+                    href="https://github.com/SarthakRoy77"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    https://github.com/SarthakRoy77
+                  </a>
+                </div>
               </div>
             </section>
 
@@ -1244,7 +1411,7 @@
             </footer>
           </main>
 
-          {/* STICKY PROFILE SIDEBAR */}
+          {/* STICKY PROFILE SIDEBAR (intentionally without gold tint) */}
           <aside className="card sidebar" aria-label="Quick profile summary">
             <div className="avatar-wrap" aria-hidden={avatarMissing ? "false" : "true"}>
               {avatarMissing ? (
@@ -1264,7 +1431,7 @@
               <div className="pGrid-item"><strong>Age:</strong> 12</div>
               <div className="pGrid-item"><strong>Class:</strong> 7-C</div>
               <div className="pGrid-item"><strong>School:</strong> Delhi Public School Patna</div>
-              <div className="pGrid-item"><strong>Skills:</strong> Python, HTML, CSS, JS, React </div>
+              <div className="pGrid-item"><strong>Skills:</strong> Python, HTML, CSS, JS, React</div>
               <div className="pGrid-item"><strong>Interests:</strong> Robotics, Football</div>
               <div className="pGrid-item"><strong>Goal:</strong> Software &amp; Robotics Engineer</div>
               <div className="pGrid-item"><strong>Achievement:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy</div>
