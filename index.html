@@ -22,11 +22,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- React 18, ReactDOM, Babel Standalone, and Framer Motion UMD -->
+  <!-- React 18, ReactDOM, and Babel Standalone UMD -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
 
   <!-- Structured Person Schema for SEO -->
   <script type="application/ld+json">
@@ -65,8 +64,8 @@
     /* ------------------------------------------------------------
        Design idea: an engineer's blueprint.
        Deep blueprint-blue (dark) / drafting paper (light), a faint
-       drawing grid, cyan "ink" as the main accent and one warm amber
-       highlight reserved for the achievement.
+       drawing grid, cyan "ink" as the main accent and warm amber
+       reserved for highlights & achievements.
        ------------------------------------------------------------ */
     :root {
       scroll-behavior: smooth;
@@ -107,7 +106,6 @@
       --shadow: 0 20px 50px rgba(20, 50, 100, 0.14);
     }
 
-    /* Universal box-sizing reset for predictable fluid layouts */
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -152,7 +150,7 @@
       width: 100%;
       margin: 0 auto;
       padding: 24px;
-      padding-top: 100px; /* Space for fixed top navbar */
+      padding-top: 100px;
     }
 
     .card {
@@ -421,7 +419,21 @@
 
     /* Best GitHub Repos section */
     #repos .grid {
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .repo-title-group {
@@ -443,14 +455,15 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(255, 184, 77, 0.14);
-      border: 1px solid var(--amber);
+      border: 1px solid rgba(255, 184, 77, 0.42);
       color: var(--amber);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     body.light .repo-best-badge {
-      background: rgba(194, 106, 0, 0.11);
+      background: rgba(194, 106, 0, 0.12);
+      border-color: rgba(194, 106, 0, 0.35);
     }
 
     .repo-name {
@@ -470,6 +483,7 @@
       border: 1px solid var(--line);
       color: var(--accent);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .repo-rating {
@@ -482,28 +496,46 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--amber);
-      background: rgba(255, 184, 77, 0.12);
-      border: 1px solid rgba(255, 184, 77, 0.35);
+      background: rgba(255, 184, 77, 0.14);
+      border: 1px solid rgba(255, 184, 77, 0.42);
     }
 
     body.light .repo-rating {
-      background: rgba(194, 106, 0, 0.1);
-      border-color: rgba(194, 106, 0, 0.3);
+      background: rgba(194, 106, 0, 0.12);
+      border-color: rgba(194, 106, 0, 0.35);
     }
 
-    .repo-svg-wrap {
+    .repo-svg-btn {
+      display: block;
+      width: 100%;
       margin-top: 10px;
+      padding: 8px;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--tile);
-      padding: 8px;
-      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .repo-svg-wrap svg {
+    .repo-svg-btn:hover {
+      border-color: var(--accent);
+      background: var(--tile-hover);
+      transform: translateY(-1px);
+    }
+
+    .repo-svg-btn svg {
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    .repo-svg-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .repo-desc {
@@ -543,52 +575,83 @@
       text-decoration: underline;
     }
 
-    /* Best badge & intermediate rating badge for highlighted repo */
-    .repo-title-group {
+    /* ---------- SVG LIGHTBOX MODAL ---------- */
+    .svg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 12, 26, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
     }
 
-    .best-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 184, 77, 0.16);
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      white-space: nowrap;
-    }
-
-    .level-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--tile-hover);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      white-space: nowrap;
-      margin-top: 8px;
-    }
-
-    /* Custom blueprint SVG diagram frame inside each repository card */
-    .repo-diagram {
+    .svg-modal-card {
       width: 100%;
-      height: auto;
-      display: block;
-      margin-top: 12px;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .svg-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .svg-modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .svg-modal-close {
+      padding: 8px 14px;
       border-radius: 10px;
       border: 1px solid var(--line);
+      background: var(--tile-hover);
+      color: var(--heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .svg-modal-close:hover {
+      border-color: var(--accent);
+    }
+
+    .svg-modal-stage {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
       background: var(--tile);
+    }
+
+    .svg-modal-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     /* Contact: roomier */
@@ -720,51 +783,44 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    // Helper function that returns a tailored blueprint SVG diagram for each repository
+    // Renders a blueprint-style inline SVG diagram for each repository card
     function renderRepoDiagram(diagramKey) {
       if (diagramKey === "prisma-pantry") {
         return (
           <svg
-            className="repo-diagram"
-            viewBox="0 0 360 92"
+            viewBox="0 0 360 96"
             role="img"
             aria-label="Architecture diagram: Express and JWT to Prisma ORM 8 RC to Pantry Database"
           >
-            {/* Subtle blueprint grid lines */}
-            <line x1="0" y1="30" x2="360" y2="30" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
-            <line x1="0" y1="62" x2="360" y2="62" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
+            <line x1="0" y1="32" x2="360" y2="32" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
+            <line x1="0" y1="64" x2="360" y2="64" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
 
-            {/* Node 1: Express + JWT */}
-            <rect x="12" y="20" width="96" height="52" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="60" y="42" textAnchor="middle" fill="var(--heading)" fontSize="10.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+            <rect x="12" y="22" width="96" height="52" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <text x="60" y="44" textAnchor="middle" fill="var(--heading)" fontSize="10.5" fontWeight="700" fontFamily="Figtree, sans-serif">
               Express + JWT
             </text>
-            <text x="60" y="57" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+            <text x="60" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
               Auth &amp; Routes
             </text>
 
-            {/* Connector 1 -> 2 */}
-            <line x1="108" y1="46" x2="132" y2="46" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="132,42 139,46 132,50" fill="var(--accent)" />
+            <line x1="108" y1="48" x2="132" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
+            <polygon points="132,44 139,48 132,52" fill="var(--accent)" />
 
-            {/* Node 2: Prisma ORM 8 RC */}
-            <rect x="140" y="18" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="191" y="41" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
+            <rect x="140" y="20" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
+            <text x="191" y="43" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
               Prisma ORM 8 RC
             </text>
-            <text x="191" y="56" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+            <text x="191" y="58" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
               Typed Schema Query
             </text>
 
-            {/* Connector 2 -> 3 */}
-            <line x1="242" y1="46" x2="266" y2="46" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="266,42 273,46 266,50" fill="var(--accent)" />
+            <line x1="242" y1="48" x2="266" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
+            <polygon points="266,44 273,48 266,52" fill="var(--accent)" />
 
-            {/* Node 3: Pantry DB Cylinder */}
-            <ellipse cx="311" cy="26" rx="35" ry="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <path d="M276 26 V65 A35 8 0 0 0 346 65 V26" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <ellipse cx="311" cy="65" rx="35" ry="8" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="2 2" />
-            <text x="311" y="49" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
+            <ellipse cx="311" cy="28" rx="35" ry="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <path d="M276 28 V67 A35 8 0 0 0 346 67 V28" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <ellipse cx="311" cy="67" rx="35" ry="8" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="2 2" />
+            <text x="311" y="51" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
               Pantry DB
             </text>
           </svg>
@@ -774,27 +830,23 @@
       if (diagramKey === "ml-nets") {
         return (
           <svg
-            className="repo-diagram"
-            viewBox="0 0 360 92"
+            viewBox="0 0 360 96"
             role="img"
             aria-label="Machine learning diagram: Input features through neural network layers to output predictions"
           >
-            {/* Input nodes */}
             <circle cx="38" cy="24" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
             <circle cx="38" cy="46" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
             <circle cx="38" cy="68" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
-            <text x="38" y="85" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Features</text>
+            <text x="38" y="87" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Features</text>
 
-            {/* Hidden layer nodes */}
             <circle cx="145" cy="20" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
             <circle cx="145" cy="41" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
             <circle cx="145" cy="62" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
 
             <circle cx="222" cy="30" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
             <circle cx="222" cy="54" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
-            <text x="184" y="85" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">TF / scikit-learn</text>
+            <text x="184" y="87" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">TF / scikit-learn</text>
 
-            {/* Mesh connections: Input -> Layer 1 */}
             {[24, 46, 68].map((y1) =>
               [20, 41, 62].map((y2) => (
                 <line
@@ -809,7 +861,6 @@
               ))
             )}
 
-            {/* Mesh connections: Layer 1 -> Layer 2 */}
             {[20, 41, 62].map((y1) =>
               [30, 54].map((y2) => (
                 <line
@@ -825,11 +876,9 @@
               ))
             )}
 
-            {/* Arrow to prediction output */}
             <line x1="230" y1="42" x2="262" y2="42" stroke="var(--accent)" strokeWidth="1.5" />
             <polygon points="262,38 269,42 262,46" fill="var(--accent)" />
 
-            {/* Output box */}
             <rect x="270" y="24" width="78" height="36" rx="7" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
             <text x="309" y="40" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
               Prediction
@@ -844,70 +893,58 @@
       if (diagramKey === "portfolio-site") {
         return (
           <svg
-            className="repo-diagram"
-            viewBox="0 0 360 92"
+            viewBox="0 0 360 96"
             role="img"
             aria-label="Wireframe diagram: Responsive blueprint web page with nav bar, main sections, and sidebar"
           >
-            {/* Outer browser / blueprint frame */}
-            <rect x="14" y="10" width="332" height="72" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <rect x="14" y="12" width="332" height="72" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <rect x="115" y="18" width="130" height="10" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
 
-            {/* Floating nav pill inside wireframe */}
-            <rect x="115" y="16" width="130" height="10" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
-
-            {/* Main content blocks on left */}
-            <rect x="24" y="33" width="214" height="14" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
-            <text x="131" y="43" textAnchor="middle" fill="var(--heading)" fontSize="8.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+            <rect x="24" y="35" width="214" height="14" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
+            <text x="131" y="45" textAnchor="middle" fill="var(--heading)" fontSize="8.5" fontWeight="700" fontFamily="Figtree, sans-serif">
               Hero &amp; Sections Grid
             </text>
 
-            <rect x="24" y="52" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
-            <text x="75" y="66" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Projects &amp; Repos</text>
+            <rect x="24" y="54" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
+            <text x="75" y="68" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Projects &amp; Repos</text>
 
-            <rect x="136" y="52" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--amber)" strokeWidth="1.1" />
-            <text x="187" y="66" textAnchor="middle" fill="var(--amber)" fontSize="8" fontWeight="700" fontFamily="Figtree, sans-serif">Light / Dark Mode</text>
+            <rect x="136" y="54" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--amber)" strokeWidth="1.1" />
+            <text x="187" y="68" textAnchor="middle" fill="var(--amber)" fontSize="8" fontWeight="700" fontFamily="Figtree, sans-serif">Light / Dark Mode</text>
 
-            {/* Right sidebar block */}
-            <rect x="248" y="33" width="88" height="41" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
-            <circle cx="292" cy="47" r="7" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.2" />
-            <text x="292" y="66" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Profile Card</text>
+            <rect x="248" y="35" width="88" height="41" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
+            <circle cx="292" cy="49" r="7" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.2" />
+            <text x="292" y="68" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Profile Card</text>
           </svg>
         );
       }
 
-      // Default / fourth diagram: "js-backend"
       return (
         <svg
-          className="repo-diagram"
-          viewBox="0 0 360 92"
+          viewBox="0 0 360 96"
           role="img"
           aria-label="Backend architecture diagram: Node and Express REST API connected to MySQL and SQLite"
         >
-          {/* Node & Express API block */}
-          <rect x="14" y="22" width="136" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-          <text x="82" y="43" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
+          <rect x="14" y="24" width="136" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+          <text x="82" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
             Node.js + Express
           </text>
-          <text x="82" y="58" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+          <text x="82" y="60" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
             REST / JSON Endpoints
           </text>
 
-          {/* Branching lines to two database targets */}
-          <path d="M150 46 H184 V26 H212" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-          <polygon points="212,22 219,26 212,30" fill="var(--accent)" />
+          <path d="M150 48 H184 V28 H212" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+          <polygon points="212,24 219,28 212,32" fill="var(--accent)" />
 
-          <path d="M150 46 H184 V66 H212" fill="none" stroke="var(--amber)" strokeWidth="1.5" />
-          <polygon points="212,62 219,66 212,70" fill="var(--amber)" />
+          <path d="M150 48 H184 V68 H212" fill="none" stroke="var(--amber)" strokeWidth="1.5" />
+          <polygon points="212,64 219,68 212,72" fill="var(--amber)" />
 
-          {/* MySQL target */}
-          <rect x="220" y="13" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.3" />
-          <text x="283" y="29" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+          <rect x="220" y="15" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.3" />
+          <text x="283" y="31" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
             MySQL Tables
           </text>
 
-          {/* SQLite target */}
-          <rect x="220" y="53" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.3" />
-          <text x="283" y="69" textAnchor="middle" fill="var(--amber)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+          <rect x="220" y="55" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.3" />
+          <text x="283" y="71" textAnchor="middle" fill="var(--amber)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
             SQLite Storage
           </text>
         </svg>
@@ -919,7 +956,7 @@
       {
         name: "Prisma 8 Pantry Backend API",
         isBest: true,
-        levelBadge: "Intermediate · 8.3/10",
+        rating: "Intermediate · 8.3/10",
         language: "JavaScript",
         description: "First API built using Prisma ORM 8 release candidate with Node.js, Express, and JWT authentication.",
         tags: ["node-js", "jwt-authentication", "express-api", "prisma-orm"],
@@ -929,7 +966,7 @@
       {
         name: "Machine Learning & Neural Nets",
         isBest: false,
-        levelBadge: null,
+        rating: null,
         language: "Jupyter Notebook",
         description: "Interactive Python notebooks exploring neural networks with TensorFlow and machine learning models with scikit-learn.",
         tags: ["tensorflow", "scikit-learn", "ipynb", "googlecolab"],
@@ -939,7 +976,7 @@
       {
         name: "Personal Portfolio Website",
         isBest: false,
-        levelBadge: null,
+        rating: null,
         language: "HTML",
         description: "Personal portfolio website showcasing my projects, learning journey, and interests.",
         tags: ["portfolio-website"],
@@ -949,7 +986,7 @@
       {
         name: "JavaScript Backend Foundations",
         isBest: false,
-        levelBadge: null,
+        rating: null,
         language: "JavaScript",
         description: "Backend learning repository covering Node.js, Express.js, MySQL, SQLite, JSON APIs, and database integration.",
         tags: ["nodejs", "express-js", "mysql", "sqlite"],
@@ -961,6 +998,7 @@
     function App() {
       const [light, setLight] = React.useState(false);
       const [avatarMissing, setAvatarMissing] = React.useState(false);
+      const [expandedRepo, setExpandedRepo] = React.useState(null);
 
       // Sync light/dark theme class on <body>
       React.useEffect(() => {
@@ -970,6 +1008,18 @@
           console.error("Failed to toggle theme class:", err);
         }
       }, [light]);
+
+      // Close SVG modal on Escape key press
+      React.useEffect(() => {
+        if (!expandedRepo) return;
+        const handleKeyDown = (event) => {
+          if (event.key === "Escape") {
+            setExpandedRepo(null);
+          }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+      }, [expandedRepo]);
 
       // Active navigation highlighting via IntersectionObserver
       React.useEffect(() => {
@@ -1094,10 +1144,10 @@
             </section>
 
             <section id="projects">
-              <h2>Projects & Learning</h2>
+              <h2>Projects &amp; Learning</h2>
               <div className="grid">
                 <div className="grid-item">📂 Python Practice Projects</div>
-                <div className="grid-item">🧪 Logic & Algorithm Experiments [Basics]</div>
+                <div className="grid-item">🧪 Logic &amp; Algorithm Experiments [Basics]</div>
                 <div className="grid-item">🏺JavaScript Basics</div>
                 <div className="grid-item">🛜 JavaScript Backend</div>
                 <div className="grid-item">🌐 React Basics</div>
@@ -1117,7 +1167,7 @@
                       <div className="repo-header">
                         <div className="repo-title-group">
                           {repo.isBest && (
-                            <span className="best-badge" aria-label="Best repository">
+                            <span className="repo-best-badge" aria-label="Best repository">
                               ★ BEST
                             </span>
                           )}
@@ -1126,15 +1176,23 @@
                         <span className="repo-lang">{repo.language}</span>
                       </div>
 
-                      {repo.levelBadge && (
+                      {repo.rating && (
                         <div>
-                          <span className="level-badge">{repo.levelBadge}</span>
+                          <span className="repo-rating">{repo.rating}</span>
                         </div>
                       )}
 
                       <p className="repo-desc">{repo.description}</p>
 
-                      {renderRepoDiagram(repo.diagramKey)}
+                      <button
+                        type="button"
+                        className="repo-svg-btn"
+                        onClick={() => setExpandedRepo(repo)}
+                        aria-label={`Enlarge diagram for ${repo.name}`}
+                      >
+                        {renderRepoDiagram(repo.diagramKey)}
+                        <span className="repo-svg-hint">Tap diagram to enlarge</span>
+                      </button>
 
                       <div className="repo-tags">
                         {repo.tags.map((tag) => (
@@ -1142,6 +1200,7 @@
                         ))}
                       </div>
                     </div>
+
                     <a
                       className="repo-link"
                       href={repo.url}
@@ -1156,7 +1215,7 @@
             </section>
 
             <section id="contact">
-              <h2>Contact & Socials</h2>
+              <h2>Contact &amp; Socials</h2>
               <div className="grid">
                 <div className="grid-item"><strong>Email:</strong> itssarthakrealme@gmail.com</div>
                 <div className="grid-item"><strong>GitHub:</strong> github.com/SarthakRoy77</div>
@@ -1203,10 +1262,66 @@
               <div className="pGrid-item"><strong>School:</strong> Delhi Public School Patna</div>
               <div className="pGrid-item"><strong>Skills:</strong> Python, HTML, CSS, JS, React </div>
               <div className="pGrid-item"><strong>Interests:</strong> Robotics, Football</div>
-              <div className="pGrid-item"><strong>Goal:</strong> Software & Robotics Engineer</div>
+              <div className="pGrid-item"><strong>Goal:</strong> Software &amp; Robotics Engineer</div>
               <div className="pGrid-item"><strong>Achievement:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy</div>
             </div>
           </aside>
+
+          {/* ENLARGED SVG DIAGRAM LIGHTBOX MODAL */}
+          {expandedRepo && (
+            <div
+              className="svg-modal-backdrop"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="svg-modal-heading"
+              onClick={() => setExpandedRepo(null)}
+            >
+              <div className="svg-modal-card" onClick={(e) => e.stopPropagation()}>
+                <div className="svg-modal-top">
+                  <div className="repo-title-group">
+                    {expandedRepo.isBest && (
+                      <span className="repo-best-badge">★ BEST</span>
+                    )}
+                    <h3 id="svg-modal-heading" className="svg-modal-title">
+                      {expandedRepo.name}
+                    </h3>
+                    <span className="repo-lang">{expandedRepo.language}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="svg-modal-close"
+                    onClick={() => setExpandedRepo(null)}
+                  >
+                    ✕ Close
+                  </button>
+                </div>
+
+                {expandedRepo.rating && (
+                  <div style={{ marginBottom: "10px" }}>
+                    <span className="repo-rating">{expandedRepo.rating}</span>
+                  </div>
+                )}
+
+                <div className="svg-modal-stage">
+                  {renderRepoDiagram(expandedRepo.diagramKey)}
+                </div>
+
+                <div className="svg-modal-footer">
+                  <p className="repo-desc" style={{ margin: 0 }}>
+                    {expandedRepo.description}
+                  </p>
+                  <a
+                    className="repo-link"
+                    href={expandedRepo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open on GitHub →
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       );
     }
