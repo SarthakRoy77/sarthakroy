@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="a4rqQj4oyND-oxb34p6udGxQP1TH8BghuR46QS21Urg" />
+  <meta name="description" content="Personal portfolio of Sarthak Roy, a Class 7 student at Delhi Public School Patna interested in Python, JavaScript backend development, machine learning, and robotics." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Sarthak Roy | DPS Patna Student" />
+  <meta property="og:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna, JS Backend Developer, and Robotics Enthusiast." />
+  <meta property="og:image" content="Gemini_Generated_Image.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sarthak Roy | DPS Patna Student" />
+  <meta name="twitter:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna, JS Backend Developer, and Robotics Enthusiast." />
+  <meta name="twitter:image" content="Gemini_Generated_Image.png" />
 
   <title>Sarthak Roy | DPS Patna Student</title>
 
@@ -15,6 +25,38 @@
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sarthak Roy",
+      "image": "Gemini_Generated_Image.png",
+      "email": "mailto:p-2066-19@dpspatna.com",
+      "sameAs": [
+        "https://github.com/SarthakRoy77"
+      ],
+      "alumniOf": {
+        "@type": "School",
+        "name": "Delhi Public School, Patna"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Python",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "React",
+        "Machine Learning",
+        "Robotics"
+      ]
+    }
+  </script>
 
   <style>
     /* ------------------------------------------------------------
@@ -482,7 +524,7 @@
       return (
         <div className="container" id="home">
           {/* FIXED TOP NAVBAR */}
-          <nav className="navbar">
+          <nav className="navbar" aria-label="Primary navigation">
             <a className="toggle" href="#home">Home</a>
             <a className="toggle" href="#about">About</a>
             <a className="toggle" href="#work">Work</a>
@@ -490,7 +532,7 @@
             <a className="toggle" href="#contact">Contact</a>
           </nav>
 
-          <div className="card">
+          <main className="card">
             <header>
               <h1>Sarthak Roy</h1>
               <div className="subtitle">
@@ -503,7 +545,7 @@
             <section id="about">
               <h2>About Me</h2>
               <p>I am a student at Delhi Public School Patna who is deeply interested in technology and computers. I enjoy learning how software works, how machines think, and how code can be used to solve real problems. I started with Python and slowly expanded my interests into robotics and Javascript development.</p>
-              <p>I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking a important question 'why'. My long-term goal is to become a skilled software and robotics engineer.</p>
+              <p>I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking an important question 'why'. My long-term goal is to become a skilled software and robotics engineer.</p>
             </section>
 
             <section id="education">
@@ -531,7 +573,7 @@
                   <strong>Achievements:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy
                 </div>
                 <div className="grid-item">
-                  <strong>Competetive Success Index (according to ALLEN): </strong>8/10
+                  <strong>Competitive Success Index (according to ALLEN): </strong>8/10
                 </div>
               </div>
             </section>
@@ -587,15 +629,16 @@
                 <a className="github-link" href="https://github.com/SarthakRoy77" target="_blank" rel="noreferrer">GitHub</a>
               </div>
             </footer>
-          </div>
+          </main>
 
           {/* SIDEBAR */}
-          <div className="card sidebar">
+          <aside className="card sidebar" aria-label="Quick profile summary">
             <img
-  className="avatar"
-  alt="Sarthak Roy"
-  src="Gemini_Generated_Image.png"
-/>          <h2 className="personal-title">About Me</h2>
+              className="avatar"
+              alt="Sarthak Roy"
+              src="Gemini_Generated_Image.png"
+            />
+            <h2 className="personal-title">About Me</h2>
             <div className="grid">
               <div className="pGrid-item"><strong>Name:</strong> Sarthak Roy</div>
               <div className="pGrid-item"><strong>Age:</strong> 12</div>
@@ -606,7 +649,7 @@
               <div className="pGrid-item"><strong>Goal:</strong> Software & Robotics Engineer</div>
               <div className="pGrid-item"><strong>Achievement:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy</div>
             </div>
-          </div>
+          </aside>
         </div>
       );
     }
