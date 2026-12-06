@@ -17,15 +17,18 @@
 
   <title>Sarthak Roy | DPS Patna Student</title>
 
+  <!-- Google Fonts: Bricolage Grotesque for headings & Figtree for readable UI copy -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- React 18, ReactDOM, Babel Standalone, and Framer Motion UMD -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
 
+  <!-- Structured Person Schema for SEO -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -104,7 +107,10 @@
       --shadow: 0 20px 50px rgba(20, 50, 100, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    /* Universal box-sizing reset for predictable fluid layouts */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -123,7 +129,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a, button { font-family: inherit; }
+    a, button {
+      font-family: inherit;
+    }
 
     :focus-visible {
       outline: 2px solid var(--accent);
@@ -131,13 +139,17 @@
       border-radius: 8px;
     }
 
-    ::selection { background: var(--accent); color: var(--accent-ink); }
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
 
     .container {
       display: flex;
       align-items: flex-start;
       gap: 28px;
       max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
       padding: 24px;
       padding-top: 100px; /* Space for fixed top navbar */
@@ -154,6 +166,7 @@
       transition: background-color 0.3s ease, border-color 0.3s ease;
       width: 100%;
       max-width: 1000px;
+      min-width: 0;
     }
 
     /* ---------- NAVBAR (floating pill) ---------- */
@@ -180,7 +193,7 @@
     }
 
     .navbar .toggle {
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
@@ -216,15 +229,30 @@
       padding: 28px 26px;
     }
 
-    .avatar {
+    .avatar-wrap {
       width: 104px;
       height: 104px;
       border-radius: 50%;
-      object-fit: cover;
-      display: block;
       border: 2px solid var(--accent);
       overflow: hidden;
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tile-hover);
+      color: var(--heading);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .sidebar .personal-title {
@@ -232,7 +260,9 @@
       font-size: 1.25rem;
     }
 
-    .sidebar .personal-title::before { display: none; }
+    .sidebar .personal-title::before {
+      display: none;
+    }
 
     .sidebar .grid {
       display: flex;
@@ -257,7 +287,9 @@
       margin-bottom: 2px;
     }
 
-    .pGrid-item:last-child strong { color: var(--amber); }
+    .pGrid-item:last-child strong {
+      color: var(--amber);
+    }
 
     /* ---------- TYPE ---------- */
     h1 {
@@ -318,7 +350,9 @@
       color: var(--text);
     }
 
-    strong { font-weight: 700; }
+    strong {
+      font-weight: 700;
+    }
 
     section {
       scroll-margin-top: 96px;
@@ -347,6 +381,7 @@
       font-size: 0.96rem;
       line-height: 1.5;
       transition: background-color 0.2s ease, border-color 0.2s ease;
+      min-width: 0;
     }
 
     .grid-item:hover {
@@ -371,7 +406,9 @@
       border-left-color: var(--amber);
     }
 
-    #education .grid-item:nth-child(6) strong { color: var(--amber); }
+    #education .grid-item:nth-child(6) strong {
+      color: var(--amber);
+    }
 
     /* Projects: compact tiles */
     #projects .grid {
@@ -380,6 +417,178 @@
 
     #projects .grid-item {
       font-weight: 500;
+    }
+
+    /* Best GitHub Repos section */
+    #repos .grid {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .repo-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .repo-best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 184, 77, 0.14);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.light .repo-best-badge {
+      background: rgba(194, 106, 0, 0.11);
+    }
+
+    .repo-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--heading);
+      overflow-wrap: anywhere;
+    }
+
+    .repo-lang {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tile-hover);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .repo-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(255, 184, 77, 0.12);
+      border: 1px solid rgba(255, 184, 77, 0.35);
+    }
+
+    body.light .repo-rating {
+      background: rgba(194, 106, 0, 0.1);
+      border-color: rgba(194, 106, 0, 0.3);
+    }
+
+    .repo-svg-wrap {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--tile);
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .repo-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .repo-desc {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .repo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .repo-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tile-hover);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .repo-link {
+      align-self: flex-start;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 4px 2px;
+    }
+
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Best badge & intermediate rating badge for highlighted repo */
+    .repo-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 184, 77, 0.16);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--tile-hover);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      white-space: nowrap;
+      margin-top: 8px;
+    }
+
+    /* Custom blueprint SVG diagram frame inside each repository card */
+    .repo-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--tile);
     }
 
     /* Contact: roomier */
@@ -409,7 +618,8 @@
       flex-wrap: wrap;
     }
 
-    .footer-actions button, .footer-actions a {
+    .footer-actions button,
+    .footer-actions a {
       margin: 0;
       padding: 10px 18px;
       border-radius: 10px;
@@ -441,16 +651,32 @@
 
     /* ---------- ONE PAGE-LOAD MOMENT: the hero ---------- */
     @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
-    header h1 { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    header .subtitle { animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    header h1 {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    header .subtitle {
+      animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      :root { scroll-behavior: auto; }
-      * { animation: none !important; transition: none !important; }
+      :root {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     /* ---------- RESPONSIVE ---------- */
@@ -462,7 +688,9 @@
         padding-top: 84px;
       }
 
-      .card { padding: 30px 22px; }
+      .card {
+        padding: 30px 22px;
+      }
 
       .sidebar {
         width: 100%;
@@ -477,7 +705,9 @@
         scrollbar-width: none;
       }
 
-      .navbar::-webkit-scrollbar { display: none; }
+      .navbar::-webkit-scrollbar {
+        display: none;
+      }
 
       .navbar .toggle {
         padding: 8px 14px;
@@ -490,35 +720,292 @@
   <div id="root"></div>
 
   <script type="text/babel">
+    // Helper function that returns a tailored blueprint SVG diagram for each repository
+    function renderRepoDiagram(diagramKey) {
+      if (diagramKey === "prisma-pantry") {
+        return (
+          <svg
+            className="repo-diagram"
+            viewBox="0 0 360 92"
+            role="img"
+            aria-label="Architecture diagram: Express and JWT to Prisma ORM 8 RC to Pantry Database"
+          >
+            {/* Subtle blueprint grid lines */}
+            <line x1="0" y1="30" x2="360" y2="30" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
+            <line x1="0" y1="62" x2="360" y2="62" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
+
+            {/* Node 1: Express + JWT */}
+            <rect x="12" y="20" width="96" height="52" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <text x="60" y="42" textAnchor="middle" fill="var(--heading)" fontSize="10.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+              Express + JWT
+            </text>
+            <text x="60" y="57" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+              Auth &amp; Routes
+            </text>
+
+            {/* Connector 1 -> 2 */}
+            <line x1="108" y1="46" x2="132" y2="46" stroke="var(--accent)" strokeWidth="1.6" />
+            <polygon points="132,42 139,46 132,50" fill="var(--accent)" />
+
+            {/* Node 2: Prisma ORM 8 RC */}
+            <rect x="140" y="18" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
+            <text x="191" y="41" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
+              Prisma ORM 8 RC
+            </text>
+            <text x="191" y="56" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+              Typed Schema Query
+            </text>
+
+            {/* Connector 2 -> 3 */}
+            <line x1="242" y1="46" x2="266" y2="46" stroke="var(--accent)" strokeWidth="1.6" />
+            <polygon points="266,42 273,46 266,50" fill="var(--accent)" />
+
+            {/* Node 3: Pantry DB Cylinder */}
+            <ellipse cx="311" cy="26" rx="35" ry="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <path d="M276 26 V65 A35 8 0 0 0 346 65 V26" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <ellipse cx="311" cy="65" rx="35" ry="8" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="2 2" />
+            <text x="311" y="49" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
+              Pantry DB
+            </text>
+          </svg>
+        );
+      }
+
+      if (diagramKey === "ml-nets") {
+        return (
+          <svg
+            className="repo-diagram"
+            viewBox="0 0 360 92"
+            role="img"
+            aria-label="Machine learning diagram: Input features through neural network layers to output predictions"
+          >
+            {/* Input nodes */}
+            <circle cx="38" cy="24" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
+            <circle cx="38" cy="46" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
+            <circle cx="38" cy="68" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
+            <text x="38" y="85" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Features</text>
+
+            {/* Hidden layer nodes */}
+            <circle cx="145" cy="20" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
+            <circle cx="145" cy="41" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
+            <circle cx="145" cy="62" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
+
+            <circle cx="222" cy="30" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
+            <circle cx="222" cy="54" r="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.5" />
+            <text x="184" y="85" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">TF / scikit-learn</text>
+
+            {/* Mesh connections: Input -> Layer 1 */}
+            {[24, 46, 68].map((y1) =>
+              [20, 41, 62].map((y2) => (
+                <line
+                  key={`${y1}-${y2}`}
+                  x1="46"
+                  y1={y1}
+                  x2="137"
+                  y2={y2}
+                  stroke="var(--line)"
+                  strokeWidth="1"
+                />
+              ))
+            )}
+
+            {/* Mesh connections: Layer 1 -> Layer 2 */}
+            {[20, 41, 62].map((y1) =>
+              [30, 54].map((y2) => (
+                <line
+                  key={`l2-${y1}-${y2}`}
+                  x1="153"
+                  y1={y1}
+                  x2="214"
+                  y2={y2}
+                  stroke="var(--accent)"
+                  strokeWidth="1"
+                  strokeOpacity="0.65"
+                />
+              ))
+            )}
+
+            {/* Arrow to prediction output */}
+            <line x1="230" y1="42" x2="262" y2="42" stroke="var(--accent)" strokeWidth="1.5" />
+            <polygon points="262,38 269,42 262,46" fill="var(--accent)" />
+
+            {/* Output box */}
+            <rect x="270" y="24" width="78" height="36" rx="7" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+            <text x="309" y="40" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+              Prediction
+            </text>
+            <text x="309" y="52" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">
+              Class / Score
+            </text>
+          </svg>
+        );
+      }
+
+      if (diagramKey === "portfolio-site") {
+        return (
+          <svg
+            className="repo-diagram"
+            viewBox="0 0 360 92"
+            role="img"
+            aria-label="Wireframe diagram: Responsive blueprint web page with nav bar, main sections, and sidebar"
+          >
+            {/* Outer browser / blueprint frame */}
+            <rect x="14" y="10" width="332" height="72" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+
+            {/* Floating nav pill inside wireframe */}
+            <rect x="115" y="16" width="130" height="10" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
+
+            {/* Main content blocks on left */}
+            <rect x="24" y="33" width="214" height="14" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
+            <text x="131" y="43" textAnchor="middle" fill="var(--heading)" fontSize="8.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+              Hero &amp; Sections Grid
+            </text>
+
+            <rect x="24" y="52" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
+            <text x="75" y="66" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Projects &amp; Repos</text>
+
+            <rect x="136" y="52" width="102" height="22" rx="4" fill="var(--tile)" stroke="var(--amber)" strokeWidth="1.1" />
+            <text x="187" y="66" textAnchor="middle" fill="var(--amber)" fontSize="8" fontWeight="700" fontFamily="Figtree, sans-serif">Light / Dark Mode</text>
+
+            {/* Right sidebar block */}
+            <rect x="248" y="33" width="88" height="41" rx="5" fill="var(--tile)" stroke="var(--accent)" strokeWidth="1.1" />
+            <circle cx="292" cy="47" r="7" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.2" />
+            <text x="292" y="66" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">Profile Card</text>
+          </svg>
+        );
+      }
+
+      // Default / fourth diagram: "js-backend"
+      return (
+        <svg
+          className="repo-diagram"
+          viewBox="0 0 360 92"
+          role="img"
+          aria-label="Backend architecture diagram: Node and Express REST API connected to MySQL and SQLite"
+        >
+          {/* Node & Express API block */}
+          <rect x="14" y="22" width="136" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
+          <text x="82" y="43" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
+            Node.js + Express
+          </text>
+          <text x="82" y="58" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
+            REST / JSON Endpoints
+          </text>
+
+          {/* Branching lines to two database targets */}
+          <path d="M150 46 H184 V26 H212" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+          <polygon points="212,22 219,26 212,30" fill="var(--accent)" />
+
+          <path d="M150 46 H184 V66 H212" fill="none" stroke="var(--amber)" strokeWidth="1.5" />
+          <polygon points="212,62 219,66 212,70" fill="var(--amber)" />
+
+          {/* MySQL target */}
+          <rect x="220" y="13" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.3" />
+          <text x="283" y="29" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+            MySQL Tables
+          </text>
+
+          {/* SQLite target */}
+          <rect x="220" y="53" width="126" height="26" rx="6" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.3" />
+          <text x="283" y="69" textAnchor="middle" fill="var(--amber)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
+            SQLite Storage
+          </text>
+        </svg>
+      );
+    }
+
+    // Curated public GitHub repositories for Sarthak Roy
+    const BEST_REPOS = [
+      {
+        name: "Prisma 8 Pantry Backend API",
+        isBest: true,
+        levelBadge: "Intermediate · 8.3/10",
+        language: "JavaScript",
+        description: "First API built using Prisma ORM 8 release candidate with Node.js, Express, and JWT authentication.",
+        tags: ["node-js", "jwt-authentication", "express-api", "prisma-orm"],
+        diagramKey: "prisma-pantry",
+        url: "https://github.com/SarthakRoy77/PantryAPI"
+      },
+      {
+        name: "Machine Learning & Neural Nets",
+        isBest: false,
+        levelBadge: null,
+        language: "Jupyter Notebook",
+        description: "Interactive Python notebooks exploring neural networks with TensorFlow and machine learning models with scikit-learn.",
+        tags: ["tensorflow", "scikit-learn", "ipynb", "googlecolab"],
+        diagramKey: "ml-nets",
+        url: "https://github.com/SarthakRoy77/MachineLearning"
+      },
+      {
+        name: "Personal Portfolio Website",
+        isBest: false,
+        levelBadge: null,
+        language: "HTML",
+        description: "Personal portfolio website showcasing my projects, learning journey, and interests.",
+        tags: ["portfolio-website"],
+        diagramKey: "portfolio-site",
+        url: "https://github.com/SarthakRoy77/sarthakroy"
+      },
+      {
+        name: "JavaScript Backend Foundations",
+        isBest: false,
+        levelBadge: null,
+        language: "JavaScript",
+        description: "Backend learning repository covering Node.js, Express.js, MySQL, SQLite, JSON APIs, and database integration.",
+        tags: ["nodejs", "express-js", "mysql", "sqlite"],
+        diagramKey: "js-backend",
+        url: "https://github.com/SarthakRoy77/JavaScriptBackend"
+      }
+    ];
+
     function App() {
       const [light, setLight] = React.useState(false);
+      const [avatarMissing, setAvatarMissing] = React.useState(false);
 
+      // Sync light/dark theme class on <body>
       React.useEffect(() => {
-        document.body.classList.toggle("light", light);
+        try {
+          document.body.classList.toggle("light", light);
+        } catch (err) {
+          console.error("Failed to toggle theme class:", err);
+        }
       }, [light]);
 
-      // Active nav highlighting for top navbar
+      // Active navigation highlighting via IntersectionObserver
       React.useEffect(() => {
-        const sections = ['home', 'about', 'work', 'projects', 'contact'];
-        const toggles = document.querySelectorAll('.navbar .toggle');
+        const sections = ["home", "about", "work", "projects", "repos", "contact"];
+        const toggles = document.querySelectorAll(".navbar .toggle");
 
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const activeId = entry.target.getAttribute('id');
-              toggles.forEach((toggle, index) => {
-                toggle.classList.toggle('active', sections[index] === activeId);
-              });
-            }
-          });
-        }, { threshold: 0.3, rootMargin: '-20% 0px -40% 0px' });
+        if (!("IntersectionObserver" in window)) return;
 
-        sections.forEach(id => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.getAttribute("id");
+                toggles.forEach((toggle, index) => {
+                  toggle.classList.toggle("active", sections[index] === activeId);
+                });
+              }
+            });
+          },
+          { threshold: 0.3, rootMargin: "-20% 0px -40% 0px" }
+        );
+
+        sections.forEach((id) => {
           const section = document.getElementById(id);
           if (section) observer.observe(section);
         });
 
         return () => observer.disconnect();
+      }, []);
+
+      const currentYear = React.useMemo(() => {
+        try {
+          return new Date().getFullYear();
+        } catch {
+          return 2026;
+        }
       }, []);
 
       return (
@@ -529,9 +1016,11 @@
             <a className="toggle" href="#about">About</a>
             <a className="toggle" href="#work">Work</a>
             <a className="toggle" href="#projects">Projects</a>
+            <a className="toggle" href="#repos">Repos</a>
             <a className="toggle" href="#contact">Contact</a>
           </nav>
 
+          {/* MAIN CONTENT CARD */}
           <main className="card">
             <header>
               <h1>Sarthak Roy</h1>
@@ -544,8 +1033,12 @@
 
             <section id="about">
               <h2>About Me</h2>
-              <p>I am a student at Delhi Public School Patna who is deeply interested in technology and computers. I enjoy learning how software works, how machines think, and how code can be used to solve real problems. I started with Python and slowly expanded my interests into robotics and Javascript development.</p>
-              <p>I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking an important question 'why'. My long-term goal is to become a skilled software and robotics engineer.</p>
+              <p>
+                I am a student at Delhi Public School Patna who is deeply interested in technology and computers. I enjoy learning how software works, how machines think, and how code can be used to solve real problems. I started with Python and slowly expanded my interests into robotics and Javascript development.
+              </p>
+              <p>
+                I believe learning should be practical and curiosity-driven. I like experimenting, fixing errors, and asking an important question 'why'. My long-term goal is to become a skilled software and robotics engineer.
+              </p>
             </section>
 
             <section id="education">
@@ -567,7 +1060,7 @@
                   <strong>Focus Areas:</strong> Mathematics, Mental Abilities, Science
                 </div>
                 <div className="grid-item">
-                  <strong>Academics:</strong><br></br> Class 5: 98.33%<br></br>Class 6: 98.6%
+                  <strong>Academics:</strong><br /> Class 5: 98.33%<br />Class 6: 98.6%
                 </div>
                 <div className="grid-item">
                   <strong>Achievements:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy
@@ -614,6 +1107,54 @@
               </div>
             </section>
 
+            {/* BEST GITHUB REPOS SECTION */}
+            <section id="repos">
+              <h2>Best GitHub Repos</h2>
+              <div className="grid">
+                {BEST_REPOS.map((repo) => (
+                  <article className="grid-item repo-card" key={repo.name}>
+                    <div>
+                      <div className="repo-header">
+                        <div className="repo-title-group">
+                          {repo.isBest && (
+                            <span className="best-badge" aria-label="Best repository">
+                              ★ BEST
+                            </span>
+                          )}
+                          <span className="repo-name">{repo.name}</span>
+                        </div>
+                        <span className="repo-lang">{repo.language}</span>
+                      </div>
+
+                      {repo.levelBadge && (
+                        <div>
+                          <span className="level-badge">{repo.levelBadge}</span>
+                        </div>
+                      )}
+
+                      <p className="repo-desc">{repo.description}</p>
+
+                      {renderRepoDiagram(repo.diagramKey)}
+
+                      <div className="repo-tags">
+                        {repo.tags.map((tag) => (
+                          <span className="repo-tag" key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <a
+                      className="repo-link"
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View Repo →
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </section>
+
             <section id="contact">
               <h2>Contact & Socials</h2>
               <div className="grid">
@@ -623,21 +1164,37 @@
             </section>
 
             <footer className="footer">
-              <span>© {new Date().getFullYear()} Sarthak Roy</span>
+              <span>© {currentYear} Sarthak Roy</span>
               <div className="footer-actions">
-                <button onClick={() => setLight(!light)}>Toggle Light</button>
-                <a className="github-link" href="https://github.com/SarthakRoy77" target="_blank" rel="noreferrer">GitHub</a>
+                <button type="button" onClick={() => setLight((prev) => !prev)}>
+                  {light ? "Toggle Dark" : "Toggle Light"}
+                </button>
+                <a
+                  className="github-link"
+                  href="https://github.com/SarthakRoy77"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
               </div>
             </footer>
           </main>
 
-          {/* SIDEBAR */}
+          {/* STICKY PROFILE SIDEBAR */}
           <aside className="card sidebar" aria-label="Quick profile summary">
-            <img
-              className="avatar"
-              alt="Sarthak Roy"
-              src="Gemini_Generated_Image.png"
-            />
+            <div className="avatar-wrap" aria-hidden={avatarMissing ? "false" : "true"}>
+              {avatarMissing ? (
+                <span>SR</span>
+              ) : (
+                <img
+                  className="avatar"
+                  alt="Sarthak Roy"
+                  src="Gemini_Generated_Image.png"
+                  onError={() => setAvatarMissing(true)}
+                />
+              )}
+            </div>
             <h2 className="personal-title">About Me</h2>
             <div className="grid">
               <div className="pGrid-item"><strong>Name:</strong> Sarthak Roy</div>
@@ -654,7 +1211,10 @@
       );
     }
 
-    ReactDOM.render(<App />, document.getElementById("root"));
+    const rootEl = document.getElementById("root");
+    if (rootEl) {
+      ReactDOM.render(<App />, rootEl);
+    }
   </script>
 </body>
 </html>
