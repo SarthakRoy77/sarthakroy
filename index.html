@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="a4rqQj4oyND-oxb34p6udGxQP1TH8BghuR46QS21Urg" />
-  <meta name="description" content="Personal portfolio of Sarthak Roy, a Class 7 student at Delhi Public School Patna interested in Python, JavaScript backend development, and, machine learning." />
+  <meta name="description" content="Personal portfolio of Sarthak Roy, a Class 7 student at Delhi Public School Patna interested in Python, JavaScript backend development, machine learning, and robotics." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Sarthak Roy | DPS Patna Student" />
-  <meta property="og:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna and JS Backend Developer." />
+  <meta property="og:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna, JS Backend Developer, and Robotics Enthusiast." />
   <meta property="og:image" content="Gemini_Generated_Image.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Sarthak Roy | DPS Patna Student" />
-  <meta name="twitter:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna and JS Backend Developer." />
+  <meta name="twitter:description" content="Personal portfolio of Sarthak Roy — Student at DPS Patna, JS Backend Developer, and Robotics Enthusiast." />
   <meta name="twitter:image" content="Gemini_Generated_Image.png" />
 
-  <!-- Website Favicons set to unsplash.svg -->
+  <!-- Website Favicons set to Gemini_Generated_Image.png -->
   <link rel="icon" type="image/png" href="unsplash.svg" />
   <link rel="apple-touch-icon" href="unsplash.svg" />
 
@@ -611,7 +611,7 @@
       text-decoration: underline;
     }
 
-    /* ---------- SVG & TOOL LIGHTBOX MODAL ---------- */
+    /* ---------- SVG LIGHTBOX MODAL ---------- */
     .svg-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -690,29 +690,6 @@
       margin-top: 14px;
     }
 
-    .tool-modal-details {
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .tool-modal-box {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--tile);
-    }
-
-    .tool-modal-label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
     /* Contact: roomier */
     #contact .grid-item {
       font-size: 1rem;
@@ -734,13 +711,6 @@
     }
 
     /* Tools & Workflow section */
-    .tools-hint {
-      margin: -6px 0 0;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -777,10 +747,8 @@
     }
 
     .tool-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      display: inline-block;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--tile-hover);
       border: 1px solid var(--line);
@@ -788,7 +756,6 @@
       font-size: 0.78rem;
       font-weight: 600;
       line-height: 1.3;
-      text-align: left;
       cursor: pointer;
       transition:
         transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -804,17 +771,34 @@
       color: var(--accent-ink);
     }
 
-    .tool-badge-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-      transition: background-color 0.2s ease;
+    .tool-modal-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .tool-badge:hover .tool-badge-dot {
-      background: var(--accent-ink);
+    .tool-modal-block {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .tool-modal-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .tool-modal-block p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text);
     }
 
     /* ---------- FOOTER ---------- */
@@ -886,6 +870,341 @@
 
     header .subtitle {
       animation: rise 0.7s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    /* ---------- EXPANDED HERO (HOME) ---------- */
+    .hero-summary {
+      margin: 18px 0 0;
+      max-width: 68ch;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text);
+      animation: rise 0.7s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      animation: rise 0.7s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .hero-btn-primary {
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .hero-btn-primary:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    .hero-btn-secondary {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      color: var(--heading);
+    }
+
+    .hero-btn-secondary:hover {
+      background: var(--tile-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+      animation: rise 0.7s 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-highlight-tile {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-highlight-tile:hover {
+      background: var(--tile-hover);
+      border-color: var(--accent);
+    }
+
+    .hero-highlight-tile strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .hero-highlight-tile span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .hero-highlight-tile.gold-highlight strong,
+    .hero-highlight-tile.gold-highlight span {
+      color: var(--amber);
+    }
+
+    /* ---------- EXPANDED CONTACT SECTION ---------- */
+    .contact-intro {
+      margin: 0 0 14px;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .contact-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--tile-hover);
+      color: var(--heading);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-copy-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .contact-copy-btn.copied {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .contact-copy-btn.copied:hover {
+      background: var(--tile-hover);
+      color: var(--amber);
+    }
+
+    .contact-location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--tile);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .inquiry-panel {
+      margin-top: 16px;
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .inquiry-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .inquiry-sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .inquiry-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .inquiry-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .inquiry-input,
+    .inquiry-select,
+    .inquiry-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--heading);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .inquiry-input:focus,
+    .inquiry-select:focus,
+    .inquiry-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .inquiry-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .inquiry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inquiry-submit-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inquiry-submit-btn:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+    }
+
+    .inquiry-reset-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--tile-hover);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inquiry-reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--heading);
+    }
+
+    .inquiry-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 184, 77, 0.42);
+      background: rgba(255, 184, 77, 0.085);
+      color: var(--heading);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    body.light .inquiry-status {
+      border-color: rgba(194, 106, 0, 0.34);
+      background: rgba(194, 106, 0, 0.075);
+    }
+
+    .inquiry-preview {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .inquiry-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inquiry-preview-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .inquiry-mailto-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .inquiry-mailto-link:hover {
+      background: var(--accent-strong);
+    }
+
+    .inquiry-preview-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1107,457 +1426,6 @@
       );
     }
 
-    // Renders a blueprint-style mini SVG diagram for each tool inspected in the Tools & Workflow lightbox
-    function renderToolDiagram(diagramType) {
-      if (diagramType === "runtime") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Node.js Event Loop and Runtime Flow Diagram">
-            <line x1="0" y1="32" x2="360" y2="32" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
-            <line x1="0" y1="64" x2="360" y2="64" stroke="var(--line)" strokeWidth="0.6" strokeDasharray="3 3" />
-
-            <rect x="14" y="24" width="90" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="59" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              JS Runtime
-            </text>
-            <text x="59" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              V8 Engine
-            </text>
-
-            <line x1="104" y1="48" x2="132" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="132,44 139,48 132,52" fill="var(--accent)" />
-
-            <rect x="140" y="20" width="96" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="188" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Event Loop
-            </text>
-            <text x="188" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Non-Blocking I/O
-            </text>
-
-            <line x1="236" y1="48" x2="262" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="262,44 269,48 262,52" fill="var(--accent)" />
-
-            <rect x="270" y="24" width="76" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="308" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              APIs &amp; DB
-            </text>
-            <text x="308" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Async Tasks
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "routing") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Express HTTP Request Middleware and Route Handler Diagram">
-            <rect x="12" y="24" width="84" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="54" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              HTTP Req
-            </text>
-            <text x="54" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              /api/v1/*
-            </text>
-
-            <line x1="96" y1="48" x2="122" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="122,44 129,48 122,52" fill="var(--accent)" />
-
-            <rect x="130" y="20" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="181" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Middleware
-            </text>
-            <text x="181" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              JSON &amp; Auth Guard
-            </text>
-
-            <line x1="232" y1="48" x2="256" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="256,44 263,48 256,52" fill="var(--accent)" />
-
-            <rect x="264" y="24" width="84" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="306" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Controllers
-            </text>
-            <text x="306" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              JSON Status
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "orm") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Prisma ORM Schema to Typed Client and SQL Database Diagram">
-            <rect x="12" y="24" width="96" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="60" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              schema.prisma
-            </text>
-            <text x="60" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Models &amp; Fields
-            </text>
-
-            <line x1="108" y1="48" x2="132" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="132,44 139,48 132,52" fill="var(--accent)" />
-
-            <rect x="140" y="20" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="191" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Prisma Client
-            </text>
-            <text x="191" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Safe Queries
-            </text>
-
-            <line x1="242" y1="48" x2="266" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="266,44 273,48 266,52" fill="var(--accent)" />
-
-            <ellipse cx="311" cy="28" rx="35" ry="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <path d="M276 28 V67 A35 8 0 0 0 346 67 V28" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="311" y="51" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              SQL Tables
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "database") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Relational Database Tables and Indexed Query Diagram">
-            <rect x="14" y="24" width="104" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="66" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              API Service
-            </text>
-            <text x="66" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              CRUD &amp; Filters
-            </text>
-
-            <line x1="118" y1="48" x2="152" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="152,44 159,48 152,52" fill="var(--accent)" />
-
-            <ellipse cx="212" cy="26" rx="44" ry="9" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
-            <path d="M168 26 V68 A44 9 0 0 0 256 68 V26" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
-            <text x="212" y="51" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Relational DB
-            </text>
-
-            <line x1="256" y1="48" x2="278" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="278,44 285,48 278,52" fill="var(--accent)" />
-
-            <rect x="286" y="24" width="62" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="317" y="45" textAnchor="middle" fill="var(--heading)" fontSize="9.5" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Rows
-            </text>
-            <text x="317" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              ACID Safe
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "rest") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="REST API Client Request and JSON Response Cycle Diagram">
-            <rect x="14" y="24" width="96" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="62" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Client App
-            </text>
-            <text x="62" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Web / Mobile
-            </text>
-
-            <line x1="110" y1="38" x2="242" y2="38" stroke="var(--accent)" strokeWidth="1.5" />
-            <polygon points="242,34 249,38 242,42" fill="var(--accent)" />
-            <text x="180" y="31" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontWeight="700" fontFamily="Figtree, sans-serif">
-              GET / POST / PATCH / DELETE
-            </text>
-
-            <line x1="250" y1="60" x2="118" y2="60" stroke="var(--amber)" strokeWidth="1.5" />
-            <polygon points="118,56 111,60 118,64" fill="var(--amber)" />
-            <text x="180" y="74" textAnchor="middle" fill="var(--amber)" fontSize="8.5" fontWeight="700" fontFamily="Figtree, sans-serif">
-              200 OK · JSON Payload
-            </text>
-
-            <rect x="250" y="24" width="96" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
-            <text x="298" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              REST Server
-            </text>
-            <text x="298" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Stateless API
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "auth") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="JWT Authentication Token Signing and Route Verification Diagram">
-            <rect x="12" y="24" width="92" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="58" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Login Creds
-            </text>
-            <text x="58" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Verify User
-            </text>
-
-            <line x1="104" y1="48" x2="130" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="130,44 137,48 130,52" fill="var(--accent)" />
-
-            <rect x="138" y="20" width="104" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="190" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Signed JWT
-            </text>
-            <text x="190" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              httpOnly Cookie
-            </text>
-
-            <line x1="242" y1="48" x2="266" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="266,44 273,48 266,52" fill="var(--accent)" />
-
-            <rect x="274" y="24" width="74" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="311" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Role Guard
-            </text>
-            <text x="311" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Protected
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "ml") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Machine Learning Pipeline from Dataset to Model Training and Evaluation">
-            <rect x="12" y="24" width="92" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="58" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Dataset
-            </text>
-            <text x="58" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Clean &amp; Split
-            </text>
-
-            <line x1="104" y1="48" x2="130" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="130,44 137,48 130,52" fill="var(--accent)" />
-
-            <rect x="138" y="20" width="104" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="190" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Model Fit
-            </text>
-            <text x="190" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Weights &amp; Loss
-            </text>
-
-            <line x1="242" y1="48" x2="266" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="266,44 273,48 266,52" fill="var(--accent)" />
-
-            <rect x="274" y="24" width="74" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="311" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Metrics
-            </text>
-            <text x="311" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Inference
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "notebook") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Interactive Notebook Code Cells, Charts, and Cloud GPU Execution Diagram">
-            <rect x="14" y="20" width="102" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="65" y="44" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Code Cells
-            </text>
-            <text x="65" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Step-by-Step
-            </text>
-
-            <line x1="116" y1="48" x2="140" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="140,44 147,48 140,52" fill="var(--accent)" />
-
-            <rect x="148" y="20" width="96" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <text x="196" y="44" textAnchor="middle" fill="var(--amber)" fontSize="10" fontWeight="800" fontFamily="Figtree, sans-serif">
-              Python Kernel
-            </text>
-            <text x="196" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Local / Colab
-            </text>
-
-            <line x1="244" y1="48" x2="266" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="266,44 273,48 266,52" fill="var(--accent)" />
-
-            <rect x="274" y="20" width="72" height="56" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="310" y="44" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              Outputs
-            </text>
-            <text x="310" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Plots &amp; Logs
-            </text>
-          </svg>
-        );
-      }
-
-      if (diagramType === "git") {
-        return (
-          <svg viewBox="0 0 360 96" role="img" aria-label="Git Local Commits, Branches, and Remote GitHub Push Workflow Diagram">
-            <circle cx="48" cy="48" r="10" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.6" />
-            <line x1="58" y1="48" x2="112" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <circle cx="122" cy="48" r="10" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.6" />
-            <path d="M122 38 Q145 20 176 24" fill="none" stroke="var(--amber)" strokeWidth="1.4" />
-            <circle cx="186" cy="24" r="8" fill="var(--tile-hover)" stroke="var(--amber)" strokeWidth="1.5" />
-            <line x1="132" y1="48" x2="228" y2="48" stroke="var(--accent)" strokeWidth="1.6" />
-            <polygon points="228,44 235,48 228,52" fill="var(--accent)" />
-            <text x="122" y="76" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Commits &amp; Feature Branches
-            </text>
-
-            <rect x="238" y="24" width="108" height="48" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-            <text x="292" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-              GitHub Remote
-            </text>
-            <text x="292" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-              Repos &amp; History
-            </text>
-          </svg>
-        );
-      }
-
-      return (
-        <svg viewBox="0 0 360 96" role="img" aria-label="Zen Browser Workspace Tabs, DevTools, and Live API Testing Diagram">
-          <rect x="16" y="16" width="328" height="64" rx="8" fill="var(--tile-hover)" stroke="var(--accent)" strokeWidth="1.4" />
-          <rect x="26" y="24" width="76" height="48" rx="5" fill="var(--tile)" stroke="var(--amber)" strokeWidth="1.2" />
-          <text x="64" y="45" textAnchor="middle" fill="var(--amber)" fontSize="9" fontWeight="700" fontFamily="Figtree, sans-serif">
-            Workspaces
-          </text>
-          <text x="64" y="58" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="Figtree, sans-serif">
-            Clean Tabs
-          </text>
-
-          <rect x="112" y="24" width="222" height="48" rx="5" fill="var(--tile)" stroke="var(--line)" strokeWidth="1" />
-          <text x="223" y="45" textAnchor="middle" fill="var(--heading)" fontSize="10" fontWeight="700" fontFamily="Figtree, sans-serif">
-            Live Previews, Docs &amp; DevTools
-          </text>
-          <text x="223" y="59" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="Figtree, sans-serif">
-            Network Inspector &amp; Localhost Testing
-          </text>
-        </svg>
-      );
-    }
-
-    // Detailed Tool & Workflow groups preserving every exact label from index_2.html
-    const TOOL_GROUPS = [
-      {
-        title: "Backend & Databases",
-        items: [
-          {
-            label: "Node.js",
-            category: "Backend & Databases",
-            diagramType: "runtime",
-            whatItIs: "An open-source, cross-platform JavaScript runtime built on Chrome's V8 engine that executes JavaScript outside the browser using an event-driven, non-blocking I/O architecture.",
-            howSarthakUsesIt: "Runs all of my server-side JavaScript backends, powers API servers, handles environment variables cleanly, and coordinates asynchronous database queries."
-          },
-          {
-            label: "Express",
-            category: "Backend & Databases",
-            diagramType: "routing",
-            whatItIs: "A fast, minimalist web framework for Node.js that structures HTTP routing, middleware pipelines, request parsing, and error handling.",
-            howSarthakUsesIt: "Used in PantryAPI and JavaScriptBackend to organize modular routes (like /api/v1 endpoints), validate request payloads, attach authentication guards, and return structured JSON responses."
-          },
-          {
-            label: "Prisma ORM",
-            category: "Backend & Databases",
-            diagramType: "orm",
-            whatItIs: "A next-generation Object-Relational Mapper that turns a declarative data schema into a type-safe database client and automated migrations.",
-            howSarthakUsesIt: "Used Prisma ORM 8 RC in PantryAPI to model users, food items, carts, and employees, writing clean relational queries without raw SQL boilerplate."
-          },
-          {
-            label: "Postgres",
-            category: "Backend & Databases",
-            diagramType: "database",
-            whatItIs: "An advanced open-source relational database known for strong ACID compliance, rich indexing, and reliable multi-user concurrency.",
-            howSarthakUsesIt: "Used as a production-ready relational datastore alongside Prisma schemas for structured backend applications that need dependable data integrity."
-          },
-          {
-            label: "MySQL",
-            category: "Backend & Databases",
-            diagramType: "database",
-            whatItIs: "A widely used open-source relational database management system that stores structured data in tables linked by primary and foreign keys.",
-            howSarthakUsesIt: "Practiced relational table design, SQL queries, and Node.js database integration in my JavaScript Backend Foundations repository."
-          },
-          {
-            label: "SQLite",
-            category: "Backend & Databases",
-            diagramType: "database",
-            whatItIs: "A lightweight, serverless, self-contained SQL database engine stored directly in a single local file with zero setup overhead.",
-            howSarthakUsesIt: "Ideal for rapid local prototyping, testing database schemas, and building self-contained backend experiments in Node.js."
-          },
-          {
-            label: "REST APIs - Representational State Transfer",
-            category: "Backend & Databases",
-            diagramType: "rest",
-            whatItIs: "An architectural style for networked APIs where resources are accessed via standard HTTP methods (GET, POST, PATCH, DELETE) and exchanged as stateless JSON payloads.",
-            howSarthakUsesIt: "Designed versioned RESTful endpoints with filtering (such as price and calorie queries), clear HTTP status codes, and predictable JSON contracts."
-          },
-          {
-            label: "JWT Auth",
-            category: "Backend & Databases",
-            diagramType: "auth",
-            whatItIs: "JSON Web Tokens—cryptographically signed tokens used to verify user identity and permissions across stateless HTTP requests.",
-            howSarthakUsesIt: "Implemented secure login and role-based access control in PantryAPI using signed JWTs stored in httpOnly cookies to protect private routes."
-          }
-        ]
-      },
-      {
-        title: "ML & Notebooks",
-        items: [
-          {
-            label: "Python",
-            category: "ML & Notebooks",
-            diagramType: "ml",
-            whatItIs: "A readable, versatile high-level programming language that serves as the core ecosystem for scientific computing, data analysis, and machine learning.",
-            howSarthakUsesIt: "The first language I learned—I use it for algorithm problem-solving, data preprocessing, and building classification, regression, and neural network scripts."
-          },
-          {
-            label: "TensorFlow",
-            category: "ML & Notebooks",
-            diagramType: "ml",
-            whatItIs: "An end-to-end open-source machine learning framework created by Google for building, training, and evaluating deep neural networks.",
-            howSarthakUsesIt: "Used in my Machine Learning & Neural Nets notebooks to experiment with layered neural network architectures, activation functions, and training loss curves."
-          },
-          {
-            label: "scikit-learn",
-            category: "ML & Notebooks",
-            diagramType: "ml",
-            whatItIs: "A clean, consistent Python machine learning library providing classic supervised and unsupervised algorithms alongside train/test splitting and evaluation metrics.",
-            howSarthakUsesIt: "Used to train and benchmark classic classification and regression models, tune features, and measure model accuracy on structured datasets."
-          },
-          {
-            label: "Jupyter / Google Colab",
-            category: "ML & Notebooks",
-            diagramType: "notebook",
-            whatItIs: "Interactive computational notebook environments that combine live executable Python cells, rich visual plots, and markdown notes in one document.",
-            howSarthakUsesIt: "Used to run step-by-step ML experiments, inspect intermediate tensor shapes, visualize model predictions, and share reproducible notebooks on GitHub."
-          }
-        ]
-      },
-      {
-        title: "Dev & Browser Tools",
-        items: [
-          {
-            label: "Git & GitHub",
-            category: "Dev & Browser Tools",
-            diagramType: "git",
-            whatItIs: "Distributed version control (Git) paired with cloud repository hosting (GitHub) for tracking code history, branching, and publishing open-source projects.",
-            howSarthakUsesIt: "Tracks every commit across my APIs, ML notebooks, and portfolio site while keeping sensitive .env secrets safely excluded via .gitignore."
-          },
-          {
-            label: "Zen Browser",
-            category: "Dev & Browser Tools",
-            diagramType: "browser",
-            whatItIs: "A privacy-focused, distraction-free modern browser built around vertical workspaces and clean tab organization.",
-            howSarthakUsesIt: "My daily driver for separating coding documentation, GitHub repositories, localhost API testing, and live web previews into focused workspaces."
-          }
-        ]
-      }
-    ];
-
     // Curated public GitHub repositories for Sarthak Roy
     const BEST_REPOS = [
       {
@@ -1606,11 +1474,109 @@
       }
     ];
 
+    // Detailed definitions & workflow context for every Tools & Workflow badge
+    const TOOL_GROUPS = [
+      {
+        category: "Backend & Databases",
+        tools: [
+          {
+            name: "Node.js",
+            whatItIs: "An open-source JavaScript runtime built on Chrome's V8 engine that lets JavaScript run outside the browser on servers.",
+            howUsed: "Powers the server runtime for my backend APIs, handling asynchronous I/O, environment configuration, and request execution."
+          },
+          {
+            name: "Express",
+            whatItIs: "A fast, minimalist web framework for Node.js used to organize HTTP routing, middleware pipelines, and JSON responses.",
+            howUsed: "Structures endpoints, authentication middleware, request validation, and error handling in projects like PantryAPI."
+          },
+          {
+            name: "Prisma ORM",
+            whatItIs: "A next-generation Object-Relational Mapper that provides a declarative schema, migrations, and a type-safe database client.",
+            howUsed: "Used in my Prisma 8 Pantry Backend API to define data models and run clean, reliable database queries without raw SQL boilerplate."
+          },
+          {
+            name: "Postgres",
+            whatItIs: "PostgreSQL is an advanced open-source relational database known for reliability, strict data integrity, and rich query features.",
+            howUsed: "Serves as a production-grade relational database option when designing structured schemas and multi-table backend APIs."
+          },
+          {
+            name: "MySQL",
+            whatItIs: "A widely used open-source relational database management system (RDBMS) that stores structured data in SQL tables.",
+            howUsed: "Practiced in my JavaScript Backend Foundations repository for table design, relational queries, and Node.js database integration."
+          },
+          {
+            name: "SQLite",
+            whatItIs: "A lightweight, serverless, self-contained SQL database engine stored directly in a single local file.",
+            howUsed: "Ideal for fast local prototyping, testing backend endpoints, and experimenting with SQL queries without running a separate database daemon."
+          },
+          {
+            name: "REST APIs - Representational State Transfer",
+            whatItIs: "An architectural style for designing networked APIs around stateless HTTP methods (GET, POST, PUT, DELETE) and resource URLs.",
+            howUsed: "Forms the backbone of how my servers expose clean JSON endpoints that web clients or tools can reliably consume."
+          },
+          {
+            name: "JWT Auth",
+            whatItIs: "JSON Web Tokens (JWT) are compact, cryptographically signed tokens used to verify user identity across stateless HTTP requests.",
+            howUsed: "Secures protected routes in my Pantry Backend API so authenticated users can safely access user-specific data and actions."
+          }
+        ]
+      },
+      {
+        category: "ML & Notebooks",
+        tools: [
+          {
+            name: "Python",
+            whatItIs: "A readable, high-level programming language and the standard ecosystem for data science, scripting, and artificial intelligence.",
+            howUsed: "Where my programming journey began—used for algorithmic problem solving, data preprocessing, and building ML pipelines."
+          },
+          {
+            name: "TensorFlow",
+            whatItIs: "An open-source machine learning framework created by Google for building, training, and evaluating deep neural networks.",
+            howUsed: "Used in my Machine Learning notebooks to experiment with multi-layer neural network architectures and training loops."
+          },
+          {
+            name: "scikit-learn",
+            whatItIs: "A core Python machine learning library providing clean implementations of classification, regression, clustering, and model evaluation tools.",
+            howUsed: "Used to train, test, and compare classical classification and regression models on structured datasets."
+          },
+          {
+            name: "Jupyter / Google Colab",
+            whatItIs: "Interactive notebook environments that combine live runnable Python cells, visualizations, and Markdown notes in one document.",
+            howUsed: "Allows me to test ML models step-by-step, inspect intermediate outputs, and run experiments in the cloud via Google Colab."
+          }
+        ]
+      },
+      {
+        category: "Dev & Browser Tools",
+        tools: [
+          {
+            name: "Git & GitHub",
+            whatItIs: "Git is a distributed version control system for tracking code changes, and GitHub is the cloud platform for hosting repositories.",
+            howUsed: "Used across all my repositories to commit incremental improvements, organize project history, and publish open-source code."
+          },
+          {
+            name: "Zen Browser",
+            whatItIs: "A privacy-focused, distraction-free web browser built on Firefox with vertical tabs, split views, and customizable workspaces.",
+            howUsed: "My daily browser for researching documentation, testing web interfaces, and keeping coding and study tabs neatly separated."
+          }
+        ]
+      }
+    ];
+
     function App() {
       const [light, setLight] = React.useState(false);
       const [avatarMissing, setAvatarMissing] = React.useState(false);
       const [expandedRepo, setExpandedRepo] = React.useState(null);
       const [selectedTool, setSelectedTool] = React.useState(null);
+      const [copiedEmail, setCopiedEmail] = React.useState(false);
+      const [inquiryForm, setInquiryForm] = React.useState({
+        name: "",
+        senderContact: "",
+        topic: "Backend APIs & JavaScript",
+        message: ""
+      });
+      const [preparedDraft, setPreparedDraft] = React.useState(null);
+      const [inquiryNotice, setInquiryNotice] = React.useState("");
 
       // Sync light/dark theme class on <body>
       React.useEffect(() => {
@@ -1621,7 +1587,7 @@
         }
       }, [light]);
 
-      // Close SVG or Tool modal on Escape key press
+      // Close active modals on Escape key press
       React.useEffect(() => {
         if (!expandedRepo && !selectedTool) return;
         const handleKeyDown = (event) => {
@@ -1671,6 +1637,92 @@
         }
       }, []);
 
+      // Copy email address cleanly with fallback for restricted iframes
+      const handleCopyEmail = React.useCallback(() => {
+        const emailText = "itssarthakrealme@gmail.com";
+        const markCopied = () => {
+          setCopiedEmail(true);
+          window.setTimeout(() => setCopiedEmail(false), 2200);
+        };
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard
+              .writeText(emailText)
+              .then(markCopied)
+              .catch(() => {
+                const tempInput = document.createElement("input");
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                markCopied();
+              });
+          } else {
+            const tempInput = document.createElement("input");
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            markCopied();
+          }
+        } catch (err) {
+          console.error("Failed to copy email:", err);
+        }
+      }, []);
+
+      // Build a clean mailto URL and message preview without external backend dependencies
+      const handlePrepareMessage = React.useCallback(
+        (event) => {
+          event.preventDefault();
+          const trimmedName = inquiryForm.name.trim();
+          const trimmedSender = inquiryForm.senderContact.trim();
+          const trimmedMessage = inquiryForm.message.trim();
+
+          if (!trimmedMessage) {
+            setInquiryNotice("Please enter a short message before preparing your email draft.");
+            return;
+          }
+
+          const subject = `[Portfolio] ${inquiryForm.topic}${trimmedName ? ` — from ${trimmedName}` : ""}`;
+          const bodyLines = [
+            `Topic: ${inquiryForm.topic}`,
+            `From: ${trimmedName || "Visitor"}${trimmedSender ? ` (${trimmedSender})` : ""}`,
+            "",
+            trimmedMessage,
+            "",
+            "Sent via Sarthak Roy's Portfolio Inquiry Helper"
+          ];
+          const formattedBody = bodyLines.join("\n");
+          const mailtoHref = `mailto:itssarthakrealme@gmail.com?subject=${encodeURIComponent(
+            subject
+          )}&body=${encodeURIComponent(formattedBody)}`;
+
+          setPreparedDraft({
+            subject,
+            formattedBody,
+            mailtoHref
+          });
+          setInquiryNotice(
+            "Draft prepared locally in your browser. Click 'Open in Mail App' to launch your email client."
+          );
+        },
+        [inquiryForm]
+      );
+
+      const handleResetInquiry = React.useCallback(() => {
+        setInquiryForm({
+          name: "",
+          senderContact: "",
+          topic: "Backend APIs & JavaScript",
+          message: ""
+        });
+        setPreparedDraft(null);
+        setInquiryNotice("");
+      }, []);
+
       return (
         <div className="container" id="home">
           {/* FIXED TOP NAVBAR */}
@@ -1686,12 +1738,43 @@
 
           {/* MAIN CONTENT CARD */}
           <main className="card">
-            <header>
+            <header aria-label="Home overview">
               <h1>Sarthak Roy</h1>
               <div className="subtitle">
                 <span>Student</span>
                 <span>JS Backend Developer</span>
                 <span>Intermediate Backend Developer</span>
+              </div>
+
+              <p className="hero-summary">
+                Class 7 student at <strong>Delhi Public School, Patna</strong> building practical backend APIs with Node.js, Express, and Prisma ORM while exploring Python machine learning and neural networks.
+              </p>
+
+              <div className="hero-actions">
+                <a className="hero-btn-primary" href="#repos">
+                  Explore Best GitHub Repos →
+                </a>
+                <a className="hero-btn-secondary" href="#tools">
+                  Inspect Tools &amp; Workflow
+                </a>
+                <a className="hero-btn-secondary" href="#contact">
+                  Get in Touch
+                </a>
+              </div>
+
+              <div className="hero-highlights">
+                <div className="hero-highlight-tile gold-highlight">
+                  <strong>Featured Backend</strong>
+                  <span>PantryAPI · Prisma ORM 8 &amp; JWT</span>
+                </div>
+                <div className="hero-highlight-tile gold-highlight">
+                  <strong>Competitive Milestone</strong>
+                  <span>TALLENTEX 2027 · AIR 804 (81% Acc.)</span>
+                </div>
+                <div className="hero-highlight-tile">
+                  <strong>Core Focus</strong>
+                  <span>JS Backends &amp; Python ML</span>
+                </div>
               </div>
             </header>
 
@@ -1772,22 +1855,25 @@
 
             <section id="tools">
               <h2>Tools &amp; Workflow</h2>
-              <p className="tools-hint">Tap any tool badge to inspect what it is and how I use it.</p>
               <div className="tools-grid">
                 {TOOL_GROUPS.map((group) => (
-                  <div className="tool-group" key={group.title}>
-                    <h3 className="tool-group-title">{group.title}</h3>
+                  <div className="tool-group" key={group.category}>
+                    <h3 className="tool-group-title">{group.category}</h3>
                     <div className="tool-badges">
-                      {group.items.map((tool) => (
+                      {group.tools.map((tool) => (
                         <button
                           type="button"
                           className="tool-badge"
-                          key={tool.label}
-                          onClick={() => setSelectedTool(tool)}
-                          aria-label={`Inspect ${tool.label}`}
+                          key={tool.name}
+                          onClick={() =>
+                            setSelectedTool({
+                              ...tool,
+                              category: group.category
+                            })
+                          }
+                          aria-label={`Learn what ${tool.name} is`}
                         >
-                          <span className="tool-badge-dot" aria-hidden="true" />
-                          <span>{tool.label}</span>
+                          {tool.name}
                         </button>
                       ))}
                     </div>
@@ -1858,6 +1944,10 @@
 
             <section id="contact">
               <h2>Contact &amp; Socials</h2>
+              <p className="contact-intro">
+                Have feedback on my backend APIs, machine learning notebooks, or projects? Reach out directly via email or explore my repositories on GitHub.
+              </p>
+
               <div className="grid">
                 <div className="grid-item">
                   <strong>Email:</strong>
@@ -1876,6 +1966,125 @@
                     https://github.com/SarthakRoy77
                   </a>
                 </div>
+              </div>
+
+              <div className="contact-meta-row">
+                <button
+                  type="button"
+                  className={`contact-copy-btn${copiedEmail ? " copied" : ""}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address itssarthakrealme@gmail.com"
+                >
+                  {copiedEmail ? "✓ Copied Email" : "Copy Email Address"}
+                </button>
+                <span className="contact-location-pill">
+                  📍 Patna, Bihar, India · IST (UTC+5:30)
+                </span>
+              </div>
+
+              <div className="inquiry-panel">
+                <h3 className="inquiry-heading">Quick Message / Inquiry Helper</h3>
+                <p className="inquiry-sub">
+                  Compose a structured message below to preview a clean summary and open it in your default mail app—no external server or backend required.
+                </p>
+
+                <form onSubmit={handlePrepareMessage} noValidate>
+                  <div className="inquiry-grid">
+                    <div className="inquiry-field">
+                      <label htmlFor="inquiry-name">Your Name</label>
+                      <input
+                        id="inquiry-name"
+                        type="text"
+                        className="inquiry-input"
+                        placeholder="e.g., Aarav Sharma"
+                        value={inquiryForm.name}
+                        onChange={(e) =>
+                          setInquiryForm((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                      />
+                    </div>
+
+                    <div className="inquiry-field">
+                      <label htmlFor="inquiry-contact">Your Email or Handle</label>
+                      <input
+                        id="inquiry-contact"
+                        type="text"
+                        className="inquiry-input"
+                        placeholder="e.g., name@example.com"
+                        value={inquiryForm.senderContact}
+                        onChange={(e) =>
+                          setInquiryForm((prev) => ({ ...prev, senderContact: e.target.value }))
+                        }
+                      />
+                    </div>
+
+                    <div className="inquiry-field">
+                      <label htmlFor="inquiry-topic">Topic</label>
+                      <select
+                        id="inquiry-topic"
+                        className="inquiry-select"
+                        value={inquiryForm.topic}
+                        onChange={(e) =>
+                          setInquiryForm((prev) => ({ ...prev, topic: e.target.value }))
+                        }
+                      >
+                        <option value="Backend APIs & JavaScript">Backend APIs &amp; JavaScript</option>
+                        <option value="Python & Machine Learning">Python &amp; Machine Learning</option>
+                        <option value="GitHub Projects & Feedback">GitHub Projects &amp; Feedback</option>
+                        <option value="General Question">General Question</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="inquiry-field">
+                    <label htmlFor="inquiry-message">Message</label>
+                    <textarea
+                      id="inquiry-message"
+                      className="inquiry-textarea"
+                      placeholder="Write your note, question, or project feedback..."
+                      value={inquiryForm.message}
+                      onChange={(e) =>
+                        setInquiryForm((prev) => ({ ...prev, message: e.target.value }))
+                      }
+                    />
+                  </div>
+
+                  <div className="inquiry-actions">
+                    <button type="submit" className="inquiry-submit-btn">
+                      Preview &amp; Prepare Email Draft
+                    </button>
+                    <button
+                      type="button"
+                      className="inquiry-reset-btn"
+                      onClick={handleResetInquiry}
+                    >
+                      Clear Form
+                    </button>
+                  </div>
+                </form>
+
+                {inquiryNotice && (
+                  <div className="inquiry-status" role="status" aria-live="polite">
+                    {inquiryNotice}
+                  </div>
+                )}
+
+                {preparedDraft && (
+                  <div className="inquiry-preview">
+                    <div className="inquiry-preview-top">
+                      <span className="inquiry-preview-title">
+                        Subject: {preparedDraft.subject}
+                      </span>
+                      <a
+                        className="inquiry-mailto-link"
+                        href={preparedDraft.mailtoHref}
+                      >
+                        Open in Mail App →
+                      </a>
+                    </div>
+                    <pre className="inquiry-preview-pre">{preparedDraft.formattedBody}</pre>
+                  </div>
+                )}
               </div>
             </section>
 
@@ -1917,8 +2126,8 @@
               <div className="pGrid-item"><strong>Age:</strong> 12</div>
               <div className="pGrid-item"><strong>Class:</strong> 7-C</div>
               <div className="pGrid-item"><strong>School:</strong> Delhi Public School Patna</div>
-              <div className="pGrid-item"><strong>Skills:</strong> Python, Prisma ORM, Express.js ,JWT , React</div>
-              <div className="pGrid-item"><strong>Interests:</strong> Card Collection, Tech, Football</div>
+              <div className="pGrid-item"><strong>Skills:</strong> Python, HTML, CSS, JS, React</div>
+              <div className="pGrid-item"><strong>Interests:</strong>Card Collection, Tech, Football</div>
               <div className="pGrid-item"><strong>Goal:</strong> Software &amp; Machine Learning Engineer</div>
               <div className="pGrid-item"><strong>Achievement:</strong> Achieved 804 AIR in TALLENEX 2027 with 81% Accuracy</div>
             </div>
@@ -1980,7 +2189,7 @@
             </div>
           )}
 
-          {/* TOOL & WORKFLOW INSPECTOR LIGHTBOX MODAL */}
+          {/* TOOL & WORKFLOW DETAIL MODAL */}
           {selectedTool && (
             <div
               className="svg-modal-backdrop"
@@ -1993,7 +2202,7 @@
                 <div className="svg-modal-top">
                   <div className="repo-title-group">
                     <h3 id="tool-modal-heading" className="svg-modal-title">
-                      {selectedTool.label}
+                      {selectedTool.name}
                     </h3>
                     <span className="repo-lang">{selectedTool.category}</span>
                   </div>
@@ -2007,21 +2216,15 @@
                 </div>
 
                 <div className="svg-modal-stage">
-                  {renderToolDiagram(selectedTool.diagramType)}
-                </div>
-
-                <div className="tool-modal-details">
-                  <div className="tool-modal-box">
-                    <span className="tool-modal-label">What It Is</span>
-                    <p className="repo-desc" style={{ margin: 0 }}>
-                      {selectedTool.whatItIs}
-                    </p>
-                  </div>
-                  <div className="tool-modal-box">
-                    <span className="tool-modal-label">How I Use It</span>
-                    <p className="repo-desc" style={{ margin: 0 }}>
-                      {selectedTool.howSarthakUsesIt}
-                    </p>
+                  <div className="tool-modal-detail">
+                    <div className="tool-modal-block">
+                      <span className="tool-modal-label">What it is</span>
+                      <p>{selectedTool.whatItIs}</p>
+                    </div>
+                    <div className="tool-modal-block">
+                      <span className="tool-modal-label">How I use it</span>
+                      <p>{selectedTool.howUsed}</p>
+                    </div>
                   </div>
                 </div>
               </div>
